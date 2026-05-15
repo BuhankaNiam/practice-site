@@ -1,0 +1,228 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b1f1f;
+    color: #e0f7f7;
+    line-height: 1.6;
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(10, 30, 30, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    color: #2dd4bf;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #e0f7f7;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #2dd4bf;
+}
+
+/* ===== ОБЩИЕ СЕКЦИИ ===== */
+.section {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+    color: #2dd4bf;
+}
+
+/* ===== ГЛАВНАЯ ===== */
+.home-section {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at top, #123434, #0b1f1f 70%);
+}
+
+.home-content {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    align-items: center;
+    gap: 40px;
+}
+
+.text h1 {
+    font-size: 42px;
+}
+
+.text p {
+    opacity: 0.75;
+}
+
+/* ===== ФОТО ===== */
+.photo img {
+    width: 260px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid #2dd4bf;
+    box-shadow: 0 10px 40px rgba(45, 212, 191, 0.3);
+    transition: 0.3s;
+}
+
+.photo img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== НАВЫКИ ===== */
+#skills ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#skills li {
+    background: #123434;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+#skills li:hover {
+    background: #1b4d4d;
+}
+
+/* ===== ПРОЕКТЫ ===== */
+.project {
+    background: #123434;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* ===== КНОПКИ ===== */
+.github-btn,
+button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: #2dd4bf;
+    border: none;
+    border-radius: 6px;
+    color: #022c2c;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.github-btn:hover,
+button:hover {
+    background: #14b8a6;
+}
+
+/* ===== ФОРМА ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+    margin: auto;
+}
+
+input, textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    background: #123434;
+    color: #e0f7f7;
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid #2dd4bf;
+}
+
+/* ===== ФУТЕР ===== */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #081a1a;
+    margin-top: 40px;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 768px) {
+    .home-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+/* Бургер */
+.burger {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Мобильное меню */
+@media (max-width: 768px) {
+
+    .burger {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #ffffff;
+        width: 200px;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        display: none;
+        border: 1px solid #ddd;
+    }
+
+    /* ВАЖНО — цвет текста */
+    .nav-links a {
+        color: #333;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+}
+/* Плавный скрол*/
+html {
+    scroll-behavior: smooth;
+}
